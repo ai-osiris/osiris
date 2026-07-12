@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSIRIS — Open Source IR Integrated System</title>
+<meta name="description" content="An open low-level IR and system software for serving hyperscale AI models on heterogeneous NPUs.">
+<link rel="icon" href="OSIRIS.png">
+<style>
+  :root{
+    --bg:#0a0f1e; --bg2:#0e1528; --panel:#121b33; --panel2:#0f1830;
+    --border:#22304f; --text:#e8edf7; --muted:#98a6c4; --faint:#6b7ba0;
+    --gold:#e8b04b; --gold-soft:#f0c470; --blue:#4c8dff; --cyan:#5ad6e6;
+    --radius:16px; --maxw:1080px;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#f5f7fc; --bg2:#eef2fa; --panel:#ffffff; --panel2:#f4f7fd;
+      --border:#dde4f1; --text:#141c30; --muted:#4a5878; --faint:#71809f;
+      --gold:#b3841f; --gold-soft:#c99a34; --blue:#2f6ae0; --cyan:#1a97a8;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:
+      radial-gradient(1200px 600px at 50% -200px, rgba(76,141,255,.16), transparent 60%),
+      radial-gradient(900px 500px at 90% 10%, rgba(232,176,75,.10), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--blue); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+  .eyebrow{color:var(--gold); font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:.72rem}
+
+  /* Hero */
+  header.hero{padding:84px 0 64px; text-align:center}
+  .hero img{width:150px; height:auto; filter:drop-shadow(0 10px 40px rgba(76,141,255,.35))}
+  .hero h1{font-size:clamp(2.4rem,6vw,3.8rem); margin:.5rem 0 .2rem; letter-spacing:-.02em; font-weight:800}
+  .hero .full{color:var(--gold-soft); font-weight:600; font-size:clamp(1rem,2.4vw,1.3rem); letter-spacing:.02em}
+  .hero p.lede{max-width:660px; margin:1.4rem auto 0; color:var(--muted); font-size:1.12rem}
+  .cta{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:2rem}
+  .btn{display:inline-flex; align-items:center; gap:.5rem; padding:.72rem 1.4rem; border-radius:999px; font-weight:650; border:1px solid var(--border); transition:.18s}
+  .btn.primary{background:linear-gradient(135deg,var(--blue),#3a6fd8); color:#fff; border-color:transparent}
+  .btn.primary:hover{transform:translateY(-2px); text-decoration:none; box-shadow:0 10px 30px rgba(76,141,255,.4)}
+  .btn.ghost{background:var(--panel); color:var(--text)}
+  .btn.ghost:hover{border-color:var(--gold); text-decoration:none}
+  .badges{margin-top:1.6rem; display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
+  .chip{font-size:.74rem; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:.28rem .7rem; background:var(--panel2)}
+  .chip b{color:var(--gold)}
+
+  section{padding:56px 0; border-top:1px solid var(--border)}
+  h2{font-size:1.7rem; letter-spacing:-.01em; margin:.2rem 0 1.4rem}
+  h2 .eyebrow{display:block; margin-bottom:.4rem}
+  .sub{color:var(--muted); max-width:720px; margin:-0.6rem 0 1.8rem}
+
+  /* Stack comparison */
+  .stack{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  .stack .col{background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden}
+  .stack .col h3{margin:0; padding:14px 18px; font-size:.95rem; letter-spacing:.02em; border-bottom:1px solid var(--border)}
+  .stack .col.gpu h3{color:var(--faint)}
+  .stack .col.osiris h3{color:var(--gold)}
+  .layer{padding:11px 18px; border-bottom:1px solid rgba(255,255,255,.04); font-size:.9rem; display:flex; justify-content:space-between; gap:8px}
+  .layer:last-child{border-bottom:0}
+  .layer .k{color:var(--faint); font-size:.78rem}
+  .stack .osiris .hl{color:var(--cyan); font-weight:650}
+  .stacknote{color:var(--faint); font-size:.82rem; margin-top:12px; text-align:center}
+
+  /* Cards */
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  .card{background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:22px}
+  .card .tag{font-size:.72rem; color:var(--gold); font-weight:700; letter-spacing:.08em; text-transform:uppercase}
+  .card h3{margin:.35rem 0 .5rem; font-size:1.15rem}
+  .card p{margin:0; color:var(--muted); font-size:.95rem}
+
+  /* Components list */
+  .rows{display:grid; gap:12px}
+  .row{background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px 18px; display:grid; grid-template-columns:220px 1fr; gap:16px; align-items:start}
+  .row b{color:var(--text)}
+  .row span{color:var(--muted); font-size:.94rem}
+
+  /* Memory table */
+  .tblwrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius)}
+  table{border-collapse:collapse; width:100%; min-width:520px}
+  th,td{padding:12px 16px; text-align:left; border-bottom:1px solid var(--border); font-size:.92rem}
+  th{color:var(--gold); font-weight:650; font-size:.78rem; letter-spacing:.05em; text-transform:uppercase}
+  tr:last-child td{border-bottom:0}
+  td.tier{color:var(--cyan); font-weight:700}
+
+  /* Roadmap */
+  .phases{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  .phase{background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:22px}
+  .phase h3{margin:0 0 .8rem; font-size:1.1rem}
+  .phase h3 small{color:var(--gold); font-weight:700; display:block; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; margin-bottom:.2rem}
+  .phase ul{margin:0; padding-left:1.1rem; color:var(--muted); font-size:.93rem}
+  .phase li{margin:.3rem 0}
+
+  .status{background:linear-gradient(135deg,rgba(232,176,75,.12),rgba(76,141,255,.08)); border:1px solid var(--border); border-radius:var(--radius); padding:20px 22px; color:var(--muted); font-size:.96rem}
+  .status b{color:var(--gold)}
+
+  footer{border-top:1px solid var(--border); padding:36px 0 60px; color:var(--faint); font-size:.88rem; text-align:center}
+  footer a{color:var(--muted)}
+
+  @media (max-width:760px){
+    .stack,.grid,.phases{grid-template-columns:1fr}
+    .row{grid-template-columns:1fr; gap:4px}
+    header.hero{padding:56px 0 44px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img src="OSIRIS.png" alt="OSIRIS logo">
+    <h1>OSIRIS</h1>
+    <div class="full">Open Source IR Integrated System</div>
+    <p class="lede">An open, low-level <b style="color:var(--cyan)">IR</b> and the system software built on top of it — letting heterogeneous <b style="color:var(--text)">NPUs</b> serve hyperscale AI models with high performance and efficiency, and evolve with the open-source ecosystem.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/ai-osiris/osiris">View on GitHub →</a>
+      <a class="btn ghost" href="https://github.com/ai-osiris/osiris/blob/main/docs/ARCHITECTURE.md">Architecture</a>
+    </div>
+    <div class="badges">
+      <span class="chip">License · <b>Apache 2.0</b></span>
+      <span class="chip">Status · <b>Early development</b></span>
+      <span class="chip">Built on · <b>MLIR</b></span>
+    </div>
+  </div>
+</header>
+
+<section id="idea">
+  <div class="wrap">
+    <h2><span class="eyebrow">The idea</span>An open IR at the center</h2>
+    <p class="sub">The GPU world has a deep, mostly-proprietary stack (CUDA, PTX). OSIRIS mirrors that structure for NPUs — but makes the IR an <b>open contract</b>, so the community, not a single vendor, can extract performance from the hardware.</p>
+    <div class="stack">
+      <div class="col gpu">
+        <h3>GPU stack — today</h3>
+        <div class="layer"><span class="k">AI model</span><span>●</span></div>
+        <div class="layer"><span class="k">ML framework</span><span>PyTorch / TensorFlow</span></div>
+        <div class="layer"><span class="k">Serving</span><span>vLLM / SGLang</span></div>
+        <div class="layer"><span class="k">Low-level IR</span><span>PTX</span></div>
+        <div class="layer"><span class="k">Kernel / backend</span><span>CUDA · Triton</span></div>
+        <div class="layer"><span class="k">Runtime</span><span>CUDA</span></div>
+        <div class="layer"><span class="k">Hardware</span><span>GPU</span></div>
+      </div>
+      <div class="col osiris">
+        <h3>OSIRIS — NPU</h3>
+        <div class="layer"><span class="k">AI model</span><span>●</span></div>
+        <div class="layer"><span class="k">ML framework</span><span>PyTorch / TensorFlow</span></div>
+        <div class="layer"><span class="k">Serving</span><span class="hl">vLLM / SGLang &nbsp;← plugs in</span></div>
+        <div class="layer"><span class="k">Low-level IR</span><span class="hl">Open IR (MLIR-based)</span></div>
+        <div class="layer"><span class="k">Kernel / backend</span><span>Triton NPU backend</span></div>
+        <div class="layer"><span class="k">Runtime</span><span class="hl">OSIRIS runtime</span></div>
+        <div class="layer"><span class="k">Hardware</span><span>Multi-vendor NPU</span></div>
+      </div>
+    </div>
+    <p class="stacknote">A new NPU backend implements the IR contract instead of forcing changes throughout the stack.</p>
+  </div>
+</section>
+
+<section id="pillars">
+  <div class="wrap">
+    <h2><span class="eyebrow">Three pillars</span>What OSIRIS is made of</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="tag">Everyone's IR</div>
+        <h3>Open IR</h3>
+        <p>A low-level open IR, split into a <b>compiler IR</b> (static optimization) and a <b>runtime IR</b> (dynamic execution control) — with visualization and verification tooling.</p>
+      </div>
+      <div class="card">
+        <div class="tag">Open Runtime</div>
+        <h3>OSIRIS runtime</h3>
+        <p>The hyperscale-LLM serving software: plugin backends for open serving frameworks, cluster-scale scheduling, and disaggregated-memory KV-cache management.</p>
+      </div>
+      <div class="card">
+        <div class="tag">KoRea → the world</div>
+        <h3>Open ecosystem</h3>
+        <p>A sustainable open-source ecosystem: public repositories, CI/CD, tutorials, community events, and an open reference compiler.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="components">
+  <div class="wrap">
+    <h2><span class="eyebrow">Components</span>Under the hood</h2>
+    <div class="rows">
+      <div class="row"><b>Open IR (dual)</b><span>A compiler IR for hardware-independent lowering and static optimization, and a runtime IR for dynamic execution control, I/O tensor binding, and HW resource scheduling. MLIR-based.</span></div>
+      <div class="row"><b>OSIRIS runtime</b><span>SLO-aware dynamic scheduling, distributed/parallel execution across heterogeneous NPUs, and automatic model↔NPU selection. Integrates as a plugin backend (starting with vLLM).</span></div>
+      <div class="row"><b>KV-cache & memory</b><span>Active context-memory management over a tiered / disaggregated memory pool, built on the Elastic Memory Platform (EMP), to serve long-context workloads beyond a single device's memory.</span></div>
+      <div class="row"><b>OSIRIS-HUD</b><span>A CI/CD test-and-verification system: performance/monitoring dashboards, framework compatibility checks, and IR-based automatic performance optimization.</span></div>
+      <div class="row"><b>Reference HW compiler</b><span>An LLVM/MLIR-based reference compiler over the open IR — usable for education and as an independent path to the IR.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="memory">
+  <div class="wrap">
+    <h2><span class="eyebrow">Break the memory wall</span>Tiered / disaggregated memory</h2>
+    <p class="sub">Serving large models is increasingly a <i>memory</i> problem. OSIRIS manages a multi-tier pool so hot data stays fast and cold data stays cheap — built on ETRI's open-source <a href="https://github.com/etri/emp">Elastic Memory Platform (EMP)</a>.</p>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Tier</th><th>Medium</th><th>Latency</th><th>Capacity</th></tr></thead>
+        <tbody>
+          <tr><td class="tier">T0</td><td>NPU HBM (in-NPU)</td><td>~100 ns</td><td>~80 GB</td></tr>
+          <tr><td class="tier">T1</td><td>Host DRAM (in-pod)</td><td>~µs · DMA over PCIe</td><td>~1 TB</td></tr>
+          <tr><td class="tier">T2</td><td>Disaggregated pool (CXL / RDMA)</td><td>~µs</td><td>~10 TB</td></tr>
+          <tr><td class="tier">T3</td><td>NVMe pool (NVMe-oF)</td><td>~ms</td><td>~100 TB</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <h2><span class="eyebrow">Roadmap</span>Where it's going</h2>
+    <div class="phases">
+      <div class="phase">
+        <h3><small>Phase 1</small>Core technology · single-node & heterogeneous NPU</h3>
+        <ul>
+          <li>Open IR requirements & specification (compiler IR → runtime IR)</li>
+          <li>IR visualization and inference-code verification tooling</li>
+          <li>NPU testbed and KV-cache / memory-management software</li>
+          <li>OSIRIS runtime v1.0 and OSIRIS-HUD v1.0 (CI)</li>
+          <li>Reference HW compiler over the open IR</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <h3><small>Phase 2</small>Distributed / cluster scale-out</h3>
+        <ul>
+          <li>Unified, hardened dual IR with broad heterogeneous-NPU support</li>
+          <li>Distributed/parallel scheduling, SLO guarantees, prefill/decode split</li>
+          <li>Large-scale disaggregated-memory KV-cache management</li>
+          <li>OSIRIS v2.0 and OSIRIS-HUD v2.0 (CD + automatic optimization)</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:20px">
+      <span class="status">🚧 <b>Early development.</b> This site describes the project's scope, architecture, and roadmap. Component code — the IR specification, runtime, OSIRIS-HUD, and reference compiler — will be published as it stabilizes. Interfaces are expected to change.</span>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--gold)">OSIRIS</b> · Open Source IR Integrated System</p>
+    <p>
+      <a href="https://github.com/ai-osiris/osiris">GitHub</a> ·
+      <a href="https://github.com/ai-osiris/osiris/blob/main/docs/ARCHITECTURE.md">Architecture</a> ·
+      <a href="https://github.com/ai-osiris/osiris/blob/main/README.ko.md">한국어</a> ·
+      <a href="https://github.com/ai-osiris/osiris/blob/main/LICENSE">Apache 2.0</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
