@@ -36,8 +36,19 @@
   .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
   .eyebrow{color:var(--gold); font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:.72rem}
 
+  /* Top nav */
+  .nav{position:sticky; top:0; z-index:20; height:60px; display:flex; align-items:center; gap:20px;
+    padding:0 22px; background:color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border)}
+  .nav .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:-.01em; color:var(--text)}
+  .nav .brand img{width:26px; height:auto}
+  .nav .links{margin-left:auto; display:flex; gap:20px; align-items:center; font-size:.92rem}
+  .nav .links a{color:var(--muted); font-weight:600}
+  .nav .links a:hover{color:var(--gold); text-decoration:none}
+  @media (max-width:520px){ .nav .links{gap:14px; font-size:.85rem} .nav .brand span{display:none} }
+
   /* Hero */
-  header.hero{padding:84px 0 64px; text-align:center}
+  header.hero{padding:64px 0 64px; text-align:center}
   .hero img{width:150px; height:auto; filter:drop-shadow(0 10px 40px rgba(76,141,255,.35))}
   .hero h1{font-size:clamp(2.4rem,6vw,3.8rem); margin:.5rem 0 .2rem; letter-spacing:-.02em; font-weight:800}
   .hero .full{color:var(--gold-soft); font-weight:600; font-size:clamp(1rem,2.4vw,1.3rem); letter-spacing:.02em}
@@ -113,6 +124,16 @@
 </head>
 <body>
 
+<nav class="nav">
+  <a class="brand" href="index.html"><img src="OSIRIS.png" alt="">OSIRIS</a>
+  <div class="links">
+    <a href="index.html">Overview</a>
+    <a href="guide.html">Docs</a>
+    <a href="https://github.com/ai-osiris/osiris/blob/main/docs/ARCHITECTURE.md">Architecture</a>
+    <a href="https://github.com/ai-osiris/osiris">GitHub ↗</a>
+  </div>
+</nav>
+
 <header class="hero">
   <div class="wrap">
     <img src="OSIRIS.png" alt="OSIRIS logo">
@@ -120,8 +141,8 @@
     <div class="full">Open Source IR Integrated System</div>
     <p class="lede">An open, low-level <b style="color:var(--cyan)">IR</b> and the system software built on top of it — letting heterogeneous <b style="color:var(--text)">NPUs</b> serve hyperscale AI models with high performance and efficiency, and evolve with the open-source ecosystem.</p>
     <div class="cta">
-      <a class="btn primary" href="https://github.com/ai-osiris/osiris">View on GitHub →</a>
-      <a class="btn ghost" href="https://github.com/ai-osiris/osiris/blob/main/docs/ARCHITECTURE.md">Architecture</a>
+      <a class="btn primary" href="guide.html">Read the docs →</a>
+      <a class="btn ghost" href="https://github.com/ai-osiris/osiris">View on GitHub</a>
     </div>
     <div class="badges">
       <span class="chip">License · <b>Apache 2.0</b></span>

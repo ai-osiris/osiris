@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSIRIS — Documentation</title>
+<meta name="description" content="Documentation for OSIRIS — Open Source IR Integrated System.">
+<link rel="icon" href="OSIRIS.png">
+<style>
+  :root{
+    --bg:#0a0f1e; --bg2:#0e1528; --panel:#121b33; --panel2:#0f1830;
+    --border:#22304f; --text:#e8edf7; --muted:#98a6c4; --faint:#6b7ba0;
+    --gold:#e8b04b; --gold-soft:#f0c470; --blue:#4c8dff; --cyan:#5ad6e6;
+    --radius:14px; --nav-h:60px; --sidebar-w:250px;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#f5f7fc; --bg2:#eef2fa; --panel:#ffffff; --panel2:#f4f7fd;
+      --border:#dde4f1; --text:#141c30; --muted:#4a5878; --faint:#71809f;
+      --gold:#b3841f; --gold-soft:#c99a34; --blue:#2f6ae0; --cyan:#1a97a8;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; background:var(--bg); color:var(--text);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--blue); text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* Top nav */
+  .nav{position:sticky; top:0; z-index:20; height:var(--nav-h); display:flex; align-items:center; gap:20px;
+    padding:0 22px; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border)}
+  .nav .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:-.01em; color:var(--text)}
+  .nav .brand img{width:28px; height:auto}
+  .nav .links{margin-left:auto; display:flex; gap:20px; align-items:center; font-size:.92rem}
+  .nav .links a{color:var(--muted); font-weight:600}
+  .nav .links a:hover,.nav .links a.active{color:var(--gold); text-decoration:none}
+
+  /* Layout */
+  .layout{display:grid; grid-template-columns:var(--sidebar-w) 1fr; max-width:1180px; margin:0 auto}
+  aside{position:sticky; top:var(--nav-h); align-self:start; height:calc(100vh - var(--nav-h));
+    overflow-y:auto; padding:26px 14px 60px 22px; border-right:1px solid var(--border)}
+  aside .group{margin-bottom:22px}
+  aside .group > .title{font-size:.72rem; text-transform:uppercase; letter-spacing:.1em; color:var(--gold); font-weight:700; margin:0 0 8px 8px}
+  aside ul{list-style:none; margin:0; padding:0}
+  aside li a{display:block; padding:6px 10px; border-radius:8px; color:var(--muted); font-size:.9rem; border-left:2px solid transparent}
+  aside li a:hover{background:var(--panel2); color:var(--text); text-decoration:none}
+  aside li a.active{color:var(--gold); background:var(--panel2); border-left-color:var(--gold); font-weight:600}
+
+  main{padding:30px 40px 120px; min-width:0}
+  main h1{font-size:2rem; margin:.2rem 0 .3rem; letter-spacing:-.01em}
+  main > .lead{color:var(--muted); font-size:1.05rem; margin:0 0 8px; max-width:720px}
+  section.doc{padding:34px 0 8px; border-top:1px solid var(--border); margin-top:24px; scroll-margin-top:calc(var(--nav-h) + 12px)}
+  section.doc:first-of-type{border-top:0; margin-top:14px}
+  section.doc h2{font-size:1.5rem; margin:.2rem 0 .6rem; letter-spacing:-.01em}
+  section.doc h3{font-size:1.08rem; margin:1.4rem 0 .3rem}
+  section.doc p{color:var(--muted); max-width:720px}
+  .soon{display:inline-flex; align-items:center; gap:.4rem; font-size:.74rem; font-weight:700; letter-spacing:.04em;
+    color:var(--gold); background:color-mix(in srgb, var(--gold) 14%, transparent); border:1px solid color-mix(in srgb, var(--gold) 36%, transparent);
+    border-radius:999px; padding:.2rem .6rem; text-transform:uppercase}
+  .intent{color:var(--faint); font-size:.92rem; border-left:2px solid var(--border); padding:2px 0 2px 14px; margin:.7rem 0; max-width:700px}
+  code{background:var(--panel2); border:1px solid var(--border); border-radius:6px; padding:.08rem .35rem; font-size:.86em}
+
+  /* Mobile sidebar as a details menu */
+  .mobmenu{display:none}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr}
+    aside{display:none}
+    main{padding:22px 22px 100px}
+    .mobmenu{display:block; margin:14px 0 6px}
+    .mobmenu summary{cursor:pointer; font-weight:700; color:var(--gold); padding:10px 14px; background:var(--panel); border:1px solid var(--border); border-radius:10px}
+    .mobmenu .inner{padding:10px 6px}
+    .mobmenu .title{font-size:.72rem; text-transform:uppercase; letter-spacing:.1em; color:var(--gold); font-weight:700; margin:12px 0 6px 8px}
+    .mobmenu ul{list-style:none; margin:0; padding:0}
+    .mobmenu li a{display:block; padding:6px 10px; color:var(--muted); font-size:.92rem}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="index.html"><img src="OSIRIS.png" alt="">OSIRIS</a>
+  <div class="links">
+    <a href="index.html">Overview</a>
+    <a href="guide.html" class="active">Docs</a>
+    <a href="https://github.com/ai-osiris/osiris/blob/main/docs/ARCHITECTURE.md">Architecture</a>
+    <a href="https://github.com/ai-osiris/osiris">GitHub ↗</a>
+  </div>
+</nav>
+
+<div class="layout">
+  <!-- Sidebar menu -->
+  <aside id="sidebar">
+    <div class="group">
+      <p class="title">Getting Started</p>
+      <ul>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#installation">Installation</a></li>
+        <li><a href="#quickstart">Quick Start</a></li>
+      </ul>
+    </div>
+    <div class="group">
+      <p class="title">Concepts</p>
+      <ul>
+        <li><a href="#open-ir">Open IR</a></li>
+        <li><a href="#dual-ir">Compiler & Runtime IR</a></li>
+        <li><a href="#runtime">OSIRIS Runtime</a></li>
+        <li><a href="#memory">KV-Cache & Memory</a></li>
+        <li><a href="#hud">OSIRIS-HUD</a></li>
+      </ul>
+    </div>
+    <div class="group">
+      <p class="title">Guides</p>
+      <ul>
+        <li><a href="#serving">Serving a Model</a></li>
+        <li><a href="#vllm">vLLM Integration</a></li>
+        <li><a href="#npu-backend">Writing an NPU Backend</a></li>
+        <li><a href="#ref-compiler">Reference HW Compiler</a></li>
+      </ul>
+    </div>
+    <div class="group">
+      <p class="title">Reference</p>
+      <ul>
+        <li><a href="#ir-spec">IR Specification</a></li>
+        <li><a href="#config">Configuration</a></li>
+        <li><a href="#cli-api">CLI & API</a></li>
+      </ul>
+    </div>
+    <div class="group">
+      <p class="title">Project</p>
+      <ul>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#contributing">Contributing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- Content -->
+  <main>
+    <h1>Documentation</h1>
+    <p class="lead">Guides and reference for OSIRIS — Open Source IR Integrated System. This documentation is being built out; sections marked <span class="soon">🚧 Coming soon</span> are placeholders for content to come.</p>
+
+    <!-- Mobile menu mirror -->
+    <details class="mobmenu">
+      <summary>☰ Menu</summary>
+      <div class="inner">
+        <p class="title">Getting Started</p>
+        <ul><li><a href="#introduction">Introduction</a></li><li><a href="#installation">Installation</a></li><li><a href="#quickstart">Quick Start</a></li></ul>
+        <p class="title">Concepts</p>
+        <ul><li><a href="#open-ir">Open IR</a></li><li><a href="#dual-ir">Compiler & Runtime IR</a></li><li><a href="#runtime">OSIRIS Runtime</a></li><li><a href="#memory">KV-Cache & Memory</a></li><li><a href="#hud">OSIRIS-HUD</a></li></ul>
+        <p class="title">Guides</p>
+        <ul><li><a href="#serving">Serving a Model</a></li><li><a href="#vllm">vLLM Integration</a></li><li><a href="#npu-backend">Writing an NPU Backend</a></li><li><a href="#ref-compiler">Reference HW Compiler</a></li></ul>
+        <p class="title">Reference</p>
+        <ul><li><a href="#ir-spec">IR Specification</a></li><li><a href="#config">Configuration</a></li><li><a href="#cli-api">CLI & API</a></li></ul>
+        <p class="title">Project</p>
+        <ul><li><a href="#roadmap">Roadmap</a></li><li><a href="#contributing">Contributing</a></li><li><a href="#faq">FAQ</a></li></ul>
+      </div>
+    </details>
+
+    <!-- Getting Started -->
+    <section class="doc" id="introduction">
+      <h2>Introduction</h2>
+      <p>OSIRIS is an open-source system-software project for AI accelerators (NPUs). At its center is a low-level, openly specified intermediate representation (IR); around that IR, OSIRIS provides the runtime and serving software to run hyperscale LLMs on heterogeneous NPUs.</p>
+      <p class="intent">This page will introduce the project's goals, who it's for, and how the pieces fit together — with links into the concepts below.</p>
+    </section>
+
+    <section class="doc" id="installation">
+      <h2>Installation</h2>
+      <span class="soon">🚧 Coming soon</span>
+      <p class="intent">Prerequisites (supported OS, drivers, NPU SDKs), install methods, and how to verify the install.</p>
+    </section>
+
+    <section class="doc" id="quickstart">
+      <h2>Quick Start</h2>
+      <span class="soon">🚧 Coming soon</span>
+      <p class="intent">A minimal end-to-end example: serve a small model through OSIRIS and send your first request.</p>
+    </section>
+
+    <!-- Concepts -->
+    <section class="doc" id="open-ir">
+      <h2>Open IR</h2>
+      <p>The heart of OSIRIS: an openly specified, low-level IR that acts as the contract between the compiler and the runtime, so any NPU backend can target the same published interface.</p>
+      <p class="intent">This page will cover the IR's design goals, its relationship to MLIR, and how it compares to closed stacks like PTX.</p>
+    </section>
+
+    <section class="doc" id="dual-ir">
+      <h2>Compiler & Runtime IR</h2>
+      <span class="soon">🚧 Coming soon</span>
+      <p class="intent">The dual-IR design — a <b>compiler IR</b> for static optimization and a <b>runtime IR</b> for dynamic execution control — plus serialization between them.</p>
+    </section>
+
+    <section class="doc" id="runtime">
+      <h2>OSIRIS Runtime</h2>
+      <span class="soon">🚧 Coming soon</span>
+      <p class="intent">SLO-aware scheduling, distributed/parallel execution across heterogeneous NPUs, automatic model↔NPU selection, and how it plugs into serving frameworks.</p>
+    </section>
+
+    <section class="doc" id="memory">
+      <h2>KV-Cache & Memory</h2>
+      <span class="soon">🚧 Coming soon</span>
+      <p class="intent">Tiered / disaggregated memory (NPU HBM → host DRAM → CXL/RDMA → NVMe) and active KV-cache management built on the Elastic Memory Platform (EMP).</p>
+    </section>
+
+    <section class="doc" id="hud">
+      <h2>OSIRIS-HUD</h2>
+      <span class="soon">🚧 Coming soon</span>
+      <p class="intent">The CI/CD test-and-verification system: dashboards, framework-compatibility checks, and IR-based automatic performance optimization.</p>
+    </section>
+
+    <!-- Guides -->
+    <section class="doc" id="serving">
+      <h2>Serving a Model</h2>
+      <span class="soon">🚧 Coming soon</span>
+      <p class="intent">Step-by-step: prepare a model, choose an NPU target, launch serving, and monitor it.</p>
+    </section>
+
+    <section class="doc" id="vllm">
+      <h2>vLLM Integration</h2>
+      <span class="soon">🚧 Coming soon</span>
+      <p class="intent">How the OSIRIS plugin backend connects to vLLM, and what stays in vLLM vs. what OSIRIS takes over.</p>
+    </section>
+
+    <section class="doc" id="npu-backend">
+      <h2>Writing an NPU Backend</h2>
+      <span class="soon">🚧 Coming soon</span>
+      <p class="intent">Implement the IR contract for a new accelerator: the interfaces to provide and how to test conformance.</p>
+    </section>
+
+    <section class="doc" id="ref-compiler">
+      <h2>Reference HW Compiler</h2>
+      <span class="soon">🚧 Coming soon</span>
+      <p class="intent">The LLVM/MLIR-based reference compiler over the open IR — an independent path to the IR and a teaching tool.</p>
+    </section>
+
+    <!-- Reference -->
+    <section class="doc" id="ir-spec">
+      <h2>IR Specification</h2>
+      <span class="soon">🚧 Coming soon</span>
+      <p class="intent">The formal IR reference: operations, types, memory model, and extension points.</p>
+    </section>
+
+    <section class="doc" id="config">
+      <h2>Configuration</h2>
+      <span class="soon">🚧 Coming soon</span>
+      <p class="intent">All configuration options for the runtime, memory tiers, and scheduling.</p>
+    </section>
+
+    <section class="doc" id="cli-api">
+      <h2>CLI & API</h2>
+      <span class="soon">🚧 Coming soon</span>
+      <p class="intent">Command-line tools and programmatic APIs, with examples.</p>
+    </section>
+
+    <!-- Project -->
+    <section class="doc" id="roadmap">
+      <h2>Roadmap</h2>
+      <p><b>Phase 1</b> — core technology, single-node & heterogeneous-NPU stack. <b>Phase 2</b> — distributed / cluster scale-out. See the <a href="index.html#roadmap">overview</a> for the full breakdown.</p>
+    </section>
+
+    <section class="doc" id="contributing">
+      <h2>Contributing</h2>
+      <p>Contributions, issues, and design discussions are welcome. See <a href="https://github.com/ai-osiris/osiris/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> to get started.</p>
+    </section>
+
+    <section class="doc" id="faq">
+      <h2>FAQ</h2>
+      <span class="soon">🚧 Coming soon</span>
+      <p class="intent">Common questions about scope, supported hardware, and how OSIRIS relates to other stacks.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+  // Scroll-spy: highlight the sidebar link for the section in view.
+  (function(){
+    var links = Array.prototype.slice.call(document.querySelectorAll('#sidebar a[href^="#"]'));
+    var map = {};
+    links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+    var sections = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+    if(!('IntersectionObserver' in window) || !sections.length) return;
+    var current = null;
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          if(current) current.classList.remove('active');
+          current = map[e.target.id];
+          if(current) current.classList.add('active');
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+    sections.forEach(function(s){ obs.observe(s); });
+  })();
+</script>
+</body>
+</html>
