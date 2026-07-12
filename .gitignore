@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# C / C++ / native build
+*.o
+*.a
+*.so
+*.dylib
+*.out
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs / temp
+*.log
+*.tmp
+tmp/
+
+# Tooling state (not part of the project)
+.omc/
+.claude/
+
+# Models / large artifacts (do not commit weights or datasets)
+*.bin
+*.safetensors
+*.pt
+*.onnx
+data/
+checkpoints/
