@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/OSIRIS.png" alt="OSIRIS logo" width="220">
+
 # OSIRIS
 
 **Open System-software Infrastructure for Reconfigurable Inference Stacks**
